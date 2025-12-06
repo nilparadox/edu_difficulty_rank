@@ -1,0 +1,99 @@
+Metadata-Version: 2.4
+Name: edu_difficulty_rank
+Version: 0.1.0
+Summary: Scientific difficulty and skill profiling for educational questions.
+Author-email: Nilanjan Panda <npanda@iitb.ac.in>
+License: # edu_difficulty_rank License
+        
+        Copyright (c) 2025, Nilanjan Panda
+        
+        All rights reserved.
+        
+        ## 1. Grant of Permission (Non-Commercial Use)
+        
+        You are allowed to use, copy, and modify this software **for personal,
+        research, and academic purposes only**, without any fee, provided that:
+        
+        - This copyright notice and the text of this license are included in all
+          copies or substantial portions of the software.
+        - Any research output (papers, reports, theses, presentations) that makes
+          substantial use of this library must acknowledge:
+        
+          > "This work uses the `edu_difficulty_rank` library by Nilanjan Panda."
+        
+        ## 2. Commercial Use
+        
+        Any use of this software for **commercial purposes** (including but not
+        limited to paid products, SaaS platforms, commercial tutoring systems,
+        or internal tools used to generate revenue) **requires a separate written
+        agreement** with the author:
+        
+        - Contact: `npanda@iitb.ac.in`
+        
+        Without such an agreement, commercial use is **not permitted**.
+        
+        ## 3. No Warranty
+        
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+        OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+        MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT.
+        IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+        DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+        OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+        THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+        
+        ## 4. No Liability for Generated Content
+        
+        If this software is used together with large language models (LLMs) to
+        generate questions or educational content, the author is not responsible
+        for:
+        
+        - the correctness, safety, or fairness of generated content,
+        - any educational, psychological, or legal consequences arising from the
+          use of such content.
+        
+        The responsibility for reviewing and validating all generated material
+        lies entirely with the user.
+        
+        
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE.md
+Requires-Dist: numpy>=1.24
+Requires-Dist: regex>=2024.5.15
+Requires-Dist: pdfplumber>=0.11.0
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Dynamic: license-file
+
+# edu_difficulty_rank
+
+`edu_difficulty_rank` is a Python library for **scientific difficulty estimation** and
+**skill profiling** of educational questions.
+
+It:
+
+- Analyses question text (from plain text or later from PDFs).
+- Computes a **difficulty level** from 1–10 using an explicit mathematical rubric.
+- Assigns a **skill profile**:
+  - memory
+  - numerical
+  - reasoning
+  - language
+- Is designed to act as a **gatekeeper** around AI APIs, allowing only questions
+  in a desired difficulty band to be used in quizzes or exams.
+
+## Quick example (planned API)
+
+```python
+from edu_difficulty_rank import DifficultyScorer
+
+scorer = DifficultyScorer(subject="math", grade=9)
+
+question = "A particle starts from rest and moves with constant acceleration..."
+profile = scorer.score(question)
+
+print(profile.level)           # integer 1–10
+print(profile.skills.reasoning)
+print(profile.skills.numerical)
+

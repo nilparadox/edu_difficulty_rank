@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edu_difficulty_rank"
+version = "0.1.0"
+description = "Scientific difficulty and skill profiling for educational questions."
+authors = [{ name = "Nilanjan Panda", email = "npanda@iitb.ac.in" }]
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE.md" }
+dependencies = [
+    "numpy>=1.24",
+    "regex>=2024.5.15",
+    "pdfplumber>=0.11.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+edu-diff-score = "edu_difficulty_rank.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

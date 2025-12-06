@@ -1,0 +1,6 @@
+numpy>=1.24
+regex>=2024.5.15
+pdfplumber>=0.11.0
+
+[dev]
+pytest

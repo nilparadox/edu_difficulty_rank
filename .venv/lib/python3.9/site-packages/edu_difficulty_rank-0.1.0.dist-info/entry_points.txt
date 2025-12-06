@@ -1,0 +1,2 @@
+[console_scripts]
+edu-diff-score = edu_difficulty_rank.cli:main
